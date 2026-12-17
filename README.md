@@ -198,7 +198,7 @@ You only need this if you want to hack on Mouser or run a development build. Mos
 ### Common prerequisites
 
 - **Windows 10/11**, **macOS 12+ (Monterey)**, or **Linux** (X11; KDE Wayland for app detection)
-- **Python 3.10+** (tested up to 3.14)
+- **Python 3.11+** (tested up to 3.14)
 - A supported Logitech HID++ mouse paired via Bluetooth or a USB receiver
 - **Logitech Options+ must NOT be running** — it conflicts with HID++ access
 - `git` and a working build toolchain
@@ -245,7 +245,6 @@ python main_qml.py
 python main_qml.py --start-hidden     # launch directly to menu bar
 
 # Build the native menu-bar bundle
-pip install pyinstaller
 ./build_macos_app.sh
 ```
 
@@ -280,7 +279,6 @@ python main_qml.py
 
 # Build a portable bundle
 sudo apt-get install libhidapi-dev
-pip install pyinstaller
 pyinstaller Mouser-linux.spec --noconfirm
 ```
 

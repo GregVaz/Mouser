@@ -82,7 +82,7 @@ You can change this in **Point & Scroll → Scroll Direction → Ignore trackpad
 The repository now includes a dedicated macOS bundle flow:
 
 ```bash
-python3 -m pip install -r requirements.txt pyinstaller
+python3 -m pip install -r requirements.txt
 ./build_macos_app.sh
 ```
 
