@@ -34,6 +34,12 @@ python -m pip install -r requirements.txt
 
 On macOS, `requirements.txt` installs PyObjC (`objc`, Quartz, and AppKit bindings), which Mouser needs for CGEventTap, app detection, and key simulation.
 
+Run the test suite from the activated environment:
+
+```bash
+python -m unittest discover -s tests
+```
+
 ### Updating dependencies
 
 `requirements.in` lists the direct dependencies. `requirements.txt` is the lockfile compiled from it: every package, including transitive ones, is pinned to an exact version and SHA-256 hash, so `pip` refuses a download that does not match. Do not edit `requirements.txt` by hand, and do not add extra packages to a `pip install -r requirements.txt` command; `pip` rejects any requirement without a hash.
@@ -50,12 +56,6 @@ uvx pip-audit -r requirements.txt --disable-pip --require-hashes
 `--exclude-newer "14 days"` skips releases published in the last two weeks, which leaves time for a compromised package to be reported. Shorten it only to pick up a security fix. Review the `requirements.txt` diff before committing: a package you did not expect is the warning sign.
 
 On Linux, `evdev` is published only as source, so `pip` builds it locally. Its source is verified by hash, but the build tools `pip` fetches for it are not.
-
-Run the test suite from the activated environment:
-
-```bash
-python -m unittest discover -s tests
-```
 
 ## Entry Point: `main_qml.py`
 

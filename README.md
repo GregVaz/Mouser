@@ -197,7 +197,7 @@ You only need this if you want to hack on Mouser or run a development build. Mos
 
 ### Common prerequisites
 
-- **Windows 10/11**, **macOS 12+ (Monterey)**, or **Linux** (X11; KDE Wayland for app detection)
+- **Windows 10/11**, **macOS 14.4+ (Sonoma)**, or **Linux** (X11; KDE Wayland for app detection)
 - **Python 3.11+** (tested up to 3.14)
 - A supported Logitech HID++ mouse paired via Bluetooth or a USB receiver
 - **Logitech Options+ must NOT be running** — it conflicts with HID++ access
@@ -304,7 +304,7 @@ That Linux autostart entry includes a short GNOME startup delay so Mouser does n
 
 > **Automated releases:** pushing a `v*` tag triggers [`.github/workflows/release.yml`](.github/workflows/release.yml), which builds Windows, macOS (Apple Silicon + Intel), and Linux artifacts in CI and uploads them to the GitHub Release.
 
-For project layout, the architecture diagram, the HID++ gesture detector, the Engine + reconnection flow, debug CLI flags (`--hid-backend=iokit|hidapi|auto`), and how to run the test suite, see [DEVELOPMENT.md](DEVELOPMENT.md). To add a new device, see [CONTRIBUTING_DEVICES.md](CONTRIBUTING_DEVICES.md).
+For project layout, the architecture diagram, the HID++ gesture detector, the Engine + reconnection flow, debug CLI flags (`--hid-backend=iokit|hidapi|auto`), and how to run the test suite, see [DEVELOPMENT.md](DEVELOPMENT.md). To add a new device, see [CONTRIBUTING_DEVICES.md](CONTRIBUTING_DEVICES.md). For the status of this fork and how to continue its work on another machine, see [FORK_NOTES.md](FORK_NOTES.md).
 
 ---
 

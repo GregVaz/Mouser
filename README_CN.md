@@ -194,7 +194,7 @@
 
 ### 共同前置条件
 
-- **Windows 10/11**、**macOS 12+（Monterey）** 或 **Linux**（X11；KDE Wayland 用于应用检测）
+- **Windows 10/11**、**macOS 14.4+（Sonoma）** 或 **Linux**（X11；KDE Wayland 用于应用检测）
 - **Python 3.11+**（已在 3.14 上测试）
 - 一只支持的罗技 HID++ 鼠标（蓝牙或 USB 接收器）
 - **必须退出 Logitech Options+** — 它会与 HID++ 访问冲突
