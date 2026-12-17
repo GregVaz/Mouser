@@ -40,6 +40,23 @@ Run the test suite from the activated environment:
 python -m unittest discover -s tests
 ```
 
+### Updating dependencies
+
+`requirements.in` lists the direct dependencies. `requirements.txt` is the lockfile compiled from it: every package, including transitive ones, is pinned to an exact version and SHA-256 hash, so `pip` refuses a download that does not match. Do not edit `requirements.txt` by hand, and do not add extra packages to a `pip install -r requirements.txt` command; `pip` rejects any requirement without a hash.
+
+To add a dependency, edit `requirements.in` and recompile with [uv](https://docs.astral.sh/uv/). Add `--upgrade` to move the existing pins forward:
+
+```bash
+uv pip compile requirements.in -o requirements.txt --universal --python-version 3.11 \
+  --generate-hashes --exclude-newer "14 days" \
+  --custom-compile-command "see 'Updating dependencies' in DEVELOPMENT.md"
+uvx pip-audit -r requirements.txt --disable-pip --require-hashes
+```
+
+`--exclude-newer "14 days"` skips releases published in the last two weeks, which leaves time for a compromised package to be reported. Shorten it only to pick up a security fix. Review the `requirements.txt` diff before committing: a package you did not expect is the warning sign.
+
+On Linux, `evdev` is published only as source, so `pip` builds it locally. Its source is verified by hash, but the build tools `pip` fetches for it are not.
+
 ## Entry Point: `main_qml.py`
 
 `main_qml.py` is the primary launch script for Mouser, bringing together the core processing logic (Engine) and the graphical user interface (QML Backend). It replaces an older `tkinter`-based interface.
@@ -224,6 +241,7 @@ mouser/
 │   ├── ci.yml                   # CI checks (compile, tests, QML lint)
 │   └── release.yml              # Automated release builds (Windows / macOS arm64+intel / Linux)
 ├── README.md / README_CN.md / readme_mac_osx.md / CONTRIBUTING_DEVICES.md / DEVELOPMENT.md
+├── requirements.in
 ├── requirements.txt
 │
 ├── core/                        # Backend logic
@@ -293,7 +311,7 @@ build.bat                 # standard packaged build (installs deps, verifies hid
 build.bat --clean         # nuke build/ and dist/ before rebuilding
 
 # Manual path
-pip install -r requirements.txt pyinstaller
+pip install -r requirements.txt
 pyinstaller Mouser.spec --noconfirm
 ```
 
@@ -302,7 +320,7 @@ pyinstaller Mouser.spec --noconfirm
 ### macOS
 
 ```bash
-pip install -r requirements.txt pyinstaller
+pip install -r requirements.txt
 ./build_macos_app.sh
 ```
 
@@ -327,7 +345,7 @@ The `MOUSER_SIGN_IDENTITY` path is not a notarized release-signing workflow. Pub
 
 ```bash
 sudo apt-get install libhidapi-dev
-pip install pyinstaller
+pip install -r requirements.txt
 pyinstaller Mouser-linux.spec --noconfirm
 ```
 

@@ -4,7 +4,7 @@ Mouser now supports macOS alongside Windows. This document covers macOS-specific
 
 ## Requirements
 
-- **macOS 12 (Monterey)** or later recommended
+- **macOS 14.4 (Sonoma)** or later, required by the pinned PySide6 version
 - **Python 3.11+** (via Homebrew or python.org)
 - **Apple Silicon / M1+**: use an `arm64` Python interpreter if you want a native Apple Silicon app bundle
 - **Intel Macs**: use an `x86_64` Python interpreter if you want a native Intel app bundle
@@ -82,7 +82,7 @@ You can change this in **Point & Scroll → Scroll Direction → Ignore trackpad
 The repository now includes a dedicated macOS bundle flow:
 
 ```bash
-python3 -m pip install -r requirements.txt pyinstaller
+python3 -m pip install -r requirements.txt
 ./build_macos_app.sh
 ```
 

@@ -33,7 +33,7 @@ jobs:
           python-version: "3.12"
 
       - name: Install dependencies
-        run: pip install -r requirements.txt
+        run: pip install --require-hashes -r requirements.txt
 
       - name: Build with PyInstaller
         run: pyinstaller Mouser.spec --noconfirm
@@ -74,7 +74,7 @@ jobs:
           architecture: ${{ matrix.python_architecture }}
 
       - name: Install dependencies
-        run: pip install -r requirements.txt
+        run: pip install --require-hashes -r requirements.txt
 
       - name: Build macOS app
         env:
@@ -117,7 +117,7 @@ jobs:
             libxcb-xkb1
 
       - name: Install dependencies
-        run: pip install -r requirements.txt
+        run: pip install --require-hashes -r requirements.txt
 
       - name: Build with PyInstaller
         run: pyinstaller Mouser-linux.spec --noconfirm
